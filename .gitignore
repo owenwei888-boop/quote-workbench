@@ -1,0 +1,34 @@
+# Dependencies / build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local environment (keep the example template)
+.env
+.env.*
+!.env.example
+
+# Local databases and runtime data
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+data/
+uploads/
+
+# Private keys, certificates and logs
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+
+# Internal documentation and temporary verification artifacts
+_docs/
+.tmp-*/
+tmp/
+coverage/
+
+# OS / editor files
+.DS_Store
+Thumbs.db

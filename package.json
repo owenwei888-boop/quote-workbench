@@ -1,0 +1,30 @@
+{
+  "name": "quote-workbench",
+  "version": "0.25.1",
+  "private": true,
+  "license": "MIT",
+  "description": "外贸报价工作台（自用版）：报价、计价、装柜估算、中英 PDF、飞书通知",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm run dev:server\" \"npm run dev:web\"",
+    "dev:server": "npm run build -w @qw/core && npm run dev -w @qw/server",
+    "dev:web": "npm run dev -w @qw/web",
+    "build": "npm run build -w @qw/core && npm run build -w @qw/server && npm run build -w @qw/web",
+    "typecheck": "npm run build -w @qw/core && npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "db:generate": "npm run db:generate -w @qw/server",
+    "db:migrate": "npm run db:migrate -w @qw/server"
+    ,"backup": "node scripts/backup.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
